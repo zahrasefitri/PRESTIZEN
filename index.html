@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRESTIZEN - SMKN 10 Jakarta</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Konfigurasi API Terpisah -->
+    <script src="config.js"></script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        /* Sembunyikan scrollbar menu mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Styling Gradasi Emas Menyala untuk PRESTIZEN */
+        .brand-gold {
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+        /* Styling Gradasi Warna Menarik untuk Judul Section (H2) */
+        .section-title-gradient {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #6d28d9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Kelas Tombol Navbar Aktif & Hover */
+        .nav-btn {
+            color: #cbd5e1;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-btn:hover {
+            background-color: #1e293b;
+            color: #fde047;
+        }
+        .nav-active {
+            background-color: #312e81 !important;
+            color: #fde047 !important;
+            border-color: #4338ca !important;
+        }
+        /* Mobile Menu Button Style */
+        .m-nav-btn {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            color: #e2e8f0;
+            transition: all 0.2s ease-in-out;
+        }
+        .m-nav-btn:hover {
+            background-color: #312e81;
+            color: #fde047;
+            border-color: #4338ca;
+        }
+
+        /* ================= MODE GELAP ================= */
+        body.dark-mode {
+            background-color: #090d16;
+            color: #e2e8f0;
+        }
+        body.dark-mode .section-title-gradient {
+            background: linear-gradient(135deg, #e0e7ff 0%, #a5b4fc 50%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body.dark-mode .bg-white {
+            background-color: #111827 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .bg-slate-50 {
+            background-color: #1e293b !important;
+        }
+        body.dark-mode .bg-slate-100 {
+            background-color: #1e293b !important;
+        }
+        body.dark-mode .border-slate-200,
+        body.dark-mode .border-slate-200\/80,
+        body.dark-mode .border-slate-200\/70,
+        body.dark-mode .border-slate-200\/60,
+        body.dark-mode .border-slate-100 {
+            border-color: #243044 !important;
+        }
+        /* Hilangkan garis putih pemisah antar baris di mode gelap */
+        body.dark-mode .divide-y > :not([hidden]) ~ :not([hidden]),
+        body.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+        body.dark-mode tbody tr,
+        body.dark-mode tbody td,
+        body.dark-mode thead th {
+            border-color: #243044 !important;
+            box-shadow: none !important;
+        }
+        body.dark-mode tbody tr {
+            background-color: #111827 !important;
+        }
+        body.dark-mode tbody tr:hover {
+            background-color: #1a2438 !important;
+        }
+        body.dark-mode .text-slate-900 {
+            color: #f8fafc !important;
+        }
+        body.dark-mode .text-slate-800 {
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-slate-700 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-slate-600 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .text-slate-500,
+        body.dark-mode .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode thead.bg-slate-50 {
+            background-color: #0f172a !important;
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .hover\:bg-indigo-50\/80:hover {
+            background-color: rgba(49, 46, 129, 0.3) !important;
+        }
+        body.dark-mode #searchPrestasiInput,
+        body.dark-mode #sortPrestasiSelect {
+            background-color: #111827 !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .bg-indigo-50 {
+            background-color: rgba(79, 70, 229, 0.2) !important;
+            border-color: rgba(129, 140, 248, 0.35) !important;
+            color: #c7d2fe !important;
+        }
+        body.dark-mode .text-indigo-700,
+        body.dark-mode .text-indigo-600 {
+            color: #a5b4fc !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Navbar Responsif -->
+    <nav class="bg-slate-950 text-white shadow-xl sticky top-0 z-50 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-3 md:py-4">
+            <div class="flex items-center justify-between gap-2">
+                <!-- Logo & Brand Title Emas Menyala -->
+                <div class="flex items-center space-x-2.5 cursor-pointer shrink-0" onclick="switchTab('home')">
+                    <div class="w-8 h-8 md:w-9 md:h-9 rounded-xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-amber-500/20">
+                        <i class="fa-solid fa-trophy text-sm md:text-base"></i>
+                    </div>
+                    <span class="text-lg md:text-xl brand-gold">PRESTIZEN</span>
+                </div>
+
+                <!-- Desktop Menu & Tombol Mode Gelap/Terang -->
+                <div class="hidden md:flex items-center space-x-1.5 font-semibold text-xs tracking-wide">
+                    <button id="btn-home" onclick="switchTab('home')" class="nav-btn px-4 py-2 rounded-full cursor-pointer flex items-center space-x-1.5 nav-active">
+                        <i class="fa-solid fa-house text-xs opacity-70"></i>
+                        <span>Beranda</span>
+                    </button>
+                    <button id="btn-prestasi" onclick="switchTab('prestasi')" class="nav-btn px-4 py-2 rounded-full cursor-pointer flex items-center space-x-1.5">
+                        <i class="fa-solid fa-award text-xs opacity-70"></i>
+                        <span>Arsip Prestasi</span>
+                    </button>
+                    <button id="btn-leaderboard" onclick="switchTab('leaderboard')" class="nav-btn px-4 py-2 rounded-full cursor-pointer flex items-center space-x-1.5">
+                        <i class="fa-solid fa-ranking-star text-xs opacity-70"></i>
+                        <span>Leaderboard</span>
+                    </button>
+                    <button id="btn-pengurus" onclick="switchTab('pengurus')" class="nav-btn px-4 py-2 rounded-full cursor-pointer flex items-center space-x-1.5">
+                        <i class="fa-solid fa-users text-xs opacity-70"></i>
+                        <span>Bidang Prestasi OSIS 59</span>
+                    </button>
+                    <button id="themeToggleDesktop" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" class="nav-btn ml-1 px-3 py-2 rounded-full cursor-pointer flex items-center space-x-1.5 border border-slate-800 bg-slate-900">
+                        <i id="themeIconDesktop" class="fa-solid fa-moon text-amber-300 text-xs"></i>
+                        <span id="themeLabelDesktop">Gelap</span>
+                    </button>
+                </div>
+
+                <!-- Tombol Mode Gelap/Terang Mobile -->
+                <button id="themeToggleMobile" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" class="md:hidden px-3 py-1.5 rounded-full cursor-pointer flex items-center space-x-1.5 border border-slate-800 bg-slate-900 text-xs font-semibold shrink-0">
+                    <i id="themeIconMobile" class="fa-solid fa-moon text-amber-300 text-xs"></i>
+                    <span id="themeLabelMobile">Gelap</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="md:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar pt-2.5 border-t border-slate-800/80 mt-2 text-xs font-semibold whitespace-nowrap">
+                <button id="mbtn-home" onclick="switchTab('home')" class="m-nav-btn px-3.5 py-1.5 rounded-full cursor-pointer flex items-center space-x-1.5 nav-active">
+                    <i class="fa-solid fa-house text-[10px] text-amber-400"></i>
+                    <span>Beranda</span>
+                </button>
+                <button id="mbtn-prestasi" onclick="switchTab('prestasi')" class="m-nav-btn px-3.5 py-1.5 rounded-full cursor-pointer flex items-center space-x-1.5">
+                    <i class="fa-solid fa-award text-[10px] text-amber-400"></i>
+                    <span>Arsip Prestasi</span>
+                </button>
+                <button id="mbtn-leaderboard" onclick="switchTab('leaderboard')" class="m-nav-btn px-3.5 py-1.5 rounded-full cursor-pointer flex items-center space-x-1.5">
+                    <i class="fa-solid fa-ranking-star text-[10px] text-amber-400"></i>
+                    <span>Leaderboard</span>
+                </button>
+                <button id="mbtn-pengurus" onclick="switchTab('pengurus')" class="m-nav-btn px-3.5 py-1.5 rounded-full cursor-pointer flex items-center space-x-1.5">
+                    <i class="fa-solid fa-users text-[10px] text-amber-400"></i>
+                    <span>Bidang Prestasi OSIS 59</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-10">
+
+        <!-- TAB 1: BERANDA -->
+        <section id="home" class="tab-content space-y-8">
+            <div class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 rounded-2xl p-6 md:p-10 text-white shadow-xl border border-indigo-900/50">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-[11px] md:text-xs font-bold px-3 py-1 rounded-full mb-3 tracking-wide">
+                        Bidang Prestasi OSIS 59 SMKN 10 Jakarta
+                    </span>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-3 leading-snug">
+                        Rayakan Setiap Jejak Prestasi Siswa
+                    </h1>
+                    <p class="text-slate-300 text-xs md:text-base mb-6 leading-relaxed">
+                        Pusat dokumentasi dan publikasi pencapaian siswa-siswi SMKN 10 Jakarta.
+                    </p>
+                    <button onclick="switchTab('leaderboard')" class="bg-amber-400 text-slate-950 font-bold px-5 py-2.5 md:px-6 md:py-3 rounded-xl shadow-md hover:bg-amber-300 transition cursor-pointer text-xs md:text-sm">
+                        Lihat Leaderboard
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sorotan Prestasi Terbaru -->
+            <div>
+                <div class="mb-5 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-1.5 h-6 bg-indigo-600 rounded-full"></div>
+                        <h2 class="text-xl md:text-2xl font-extrabold section-title-gradient">Prestasi Terbaru</h2>
+                    </div>
+                    <button onclick="switchTab('prestasi')" class="text-xs md:text-sm font-bold text-indigo-600 hover:text-indigo-800 transition cursor-pointer">
+                        Lihat Semua
+                    </button>
+                </div>
+                
+                <div id="home-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    <div class="p-5 bg-white rounded-2xl shadow-sm border border-slate-100 text-slate-400 text-sm">
+                        Memuat data terbaru...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: DAFTAR PRESTASI -->
+        <section id="prestasi" class="tab-content hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="flex items-center space-x-2 mb-1">
+                        <div class="w-1.5 h-6 bg-indigo-600 rounded-full"></div>
+                        <h2 class="text-xl md:text-2xl font-extrabold section-title-gradient">Arsip Seluruh Prestasi Siswa</h2>
+                    </div>
+                    <p class="text-slate-500 text-xs md:text-sm pl-3.5">Daftar pencapaian siswa & ekstrakurikuler SMKN 10 Jakarta (Ketuk baris untuk melihat detail)</p>
+                </div>
+
+                <!-- Bar Pencarian & Urutan Tanggal -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <div class="relative flex-1 sm:w-64 md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input 
+                            type="text" 
+                            id="searchPrestasiInput" 
+                            oninput="filterAndSortPrestasi()" 
+                            placeholder="Cari nama, kelas/ekskul, lomba, tanggal..." 
+                            class="w-full pl-9 pr-8 py-2.5 bg-white border border-slate-200 rounded-xl text-xs md:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition shadow-sm"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer p-1">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="relative">
+                        <select 
+                            id="sortPrestasiSelect" 
+                            onchange="filterAndSortPrestasi()" 
+                            class="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs md:text-sm font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition shadow-sm cursor-pointer"
+                        >
+                            <option value="newest">Tanggal: Paling Baru</option>
+                            <option value="oldest">Tanggal: Paling Lama</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
+                            <tr>
+                                <th class="p-4 pl-6">Dokumentasi</th>
+                                <th class="p-4">Nama Siswa</th>
+                                <th class="p-4">Kelas / Ekskul</th>
+                                <th class="p-4">Bidang</th>
+                                <th class="p-4">Nama Lomba</th>
+                                <th class="p-4">Tingkat</th>
+                                <th class="p-4 pr-6">Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-prestasi-body" class="divide-y divide-slate-100 text-sm">
+                            <tr>
+                                <td colspan="7" class="p-6 text-center text-slate-400">Memuat data dari Google Sheets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: LEADERBOARD -->
+        <section id="leaderboard" class="tab-content hidden space-y-6">
+            <div>
+                <div class="flex items-center space-x-2.5 mb-1">
+                    <div class="w-1.5 h-6 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></div>
+                    <h2 class="text-xl md:text-2xl font-extrabold section-title-gradient">Leaderboard Siswa</h2>
+                </div>
+                <p class="text-slate-500 text-xs md:text-sm pl-4">Top 3 Siswa Teratas Bulan Ini (Ketuk kartu untuk melihat detail lengkap)</p>
+            </div>
+            
+            <div id="leaderboard-list" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 max-w-2xl space-y-3.5">
+                <p class="text-slate-400 text-sm">Memuat leaderboard...</p>
+            </div>
+        </section>
+
+        <!-- TAB 4: STRUKTUR PENGURUS SEKBID 5 -->
+        <section id="pengurus" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-xl mx-auto">
+                <span class="text-indigo-600 font-bold text-xs uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100 mb-2 inline-block">
+                    OSIS SMKN 10 Jakarta
+                </span>
+                <h2 class="text-xl md:text-3xl font-extrabold section-title-gradient mb-1">Struktur Bidang Prestasi OSIS 59</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 max-w-5xl mx-auto">
+                <!-- Kepala Bidang -->
+                <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
+                    <img src="azri.jpeg" alt="Azri" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-indigo-200 shadow-sm">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Kepala Bidang</span>
+                    <h3 class="font-bold text-xs md:text-base text-slate-900">Muhammad Azri Alghifary</h3>
+                </div>
+
+                <!-- Sekretaris -->
+                <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
+                    <img src="via.jpeg" alt="Via" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-emerald-200 shadow-sm">
+                    <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Sekretaris</span>
+                    <h3 class="font-bold text-xs md:text-base text-slate-900">Via Meisyah Varametta</h3>
+                </div>
+
+                <!-- Anggota 1 -->
+                <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
+                    <img src="nasywa.jpeg" alt="Nasywa" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-amber-200 shadow-sm">
+                    <span class="inline-block bg-amber-100 text-amber-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 1</span>
+                    <h3 class="font-bold text-xs md:text-base text-slate-900">Nasywa Calista Putri</h3>
+                </div>
+
+                <!-- Anggota 2 -->
+                <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
+                    <img src="cherish.jpeg" alt="Cherish" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-blue-200 shadow-sm">
+                    <span class="inline-block bg-blue-100 text-blue-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 2</span>
+                    <h3 class="font-bold text-xs md:text-base text-slate-900">Cherish Austin Panjaitan</h3>
+                </div>
+
+                <!-- Anggota 3 -->
+                <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
+                    <img src="akhdan.jpeg" alt="Akhdan" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-purple-200 shadow-sm">
+                    <span class="inline-block bg-purple-100 text-purple-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 3</span>
+                    <h3 class="font-bold text-xs md:text-base text-slate-900">Akhdan Rafhamsaynard Gunawan</h3>
+                </div>
+
+                <!-- Anggota 4 -->
+                <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
+                    <img src="zahra.jpeg" alt="Zahra" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-rose-200 shadow-sm">
+                    <span class="inline-block bg-rose-100 text-rose-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 4</span>
+                    <h3 class="font-bold text-xs md:text-base text-slate-900">Zahra Sefitri Wulandari</h3>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL POP-UP DETAIL LEADERBOARD -->
+    <div id="studentModal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-100 transform transition-all">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-indigo-900 to-slate-900 p-5 text-white text-center relative">
+                <button onclick="closeModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+                <div class="relative inline-block mx-auto mb-2.5">
+                    <img id="modalFoto" src="" alt="Foto Siswa" class="w-24 h-24 rounded-2xl object-cover object-center border-4 border-white/20 shadow-lg mx-auto">
+                    <span id="modalRankBadge" class="absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow"></span>
+                </div>
+                <h3 id="modalNama" class="text-lg font-extrabold tracking-tight"></h3>
+                <p id="modalKelas" class="text-xs text-indigo-200 mt-0.5"></p>
+            </div>
+            <!-- Body Modal -->
+            <div class="p-5 space-y-3.5">
+                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/60 flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] text-slate-500 font-medium">Perolehan Prestasi</p>
+                        <p class="text-xs font-bold text-slate-900">Total Skor Bulanan</p>
+                    </div>
+                    <span id="modalSkor" class="text-base font-extrabold text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-xl"></span>
+                </div>
+                <div class="pt-1">
+                    <button onclick="closeModal()" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl hover:bg-slate-800 transition cursor-pointer text-xs sm:text-sm shadow">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POP-UP DETAIL PRESTASI (RINGKAS & FOTO 1:1 DI TENGAH) -->
+    <div id="prestasiModal" onclick="if(event.target === this) closePrestasiModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-100 transform transition-all">
+            <!-- Header & Foto 1:1 -->
+            <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 p-4 text-white relative">
+                <button onclick="closePrestasiModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer z-10">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+
+                <div class="aspect-square w-full max-w-[195px] sm:max-w-[215px] mx-auto rounded-2xl overflow-hidden bg-slate-900 border-2 border-white/15 shadow-lg">
+                    <img id="pModalFoto" src="" alt="Dokumentasi Prestasi" class="w-full h-full object-cover object-center">
+                </div>
+
+                <div class="mt-3 flex items-center justify-between gap-2">
+                    <span id="pModalTingkat" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow"></span>
+                    <span id="pModalTanggal" class="bg-white/15 backdrop-blur-md text-white border border-white/20 text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+                </div>
+            </div>
+
+            <!-- Konten Detail Prestasi -->
+            <div class="p-4 sm:p-5 space-y-3">
+                <div>
+                    <p id="pModalBidang" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5"></p>
+                    <h3 id="pModalLomba" class="text-base font-extrabold text-slate-900 leading-snug"></h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70">
+                        <p class="text-[10px] text-slate-500 font-medium mb-0.5">Nama Siswa</p>
+                        <p id="pModalSiswa" class="text-xs font-bold text-slate-900"></p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70">
+                        <p class="text-[10px] text-slate-500 font-medium mb-0.5">Kelas / Ekskul</p>
+                        <p id="pModalKelas" class="text-xs font-bold text-slate-900"></p>
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <button onclick="closePrestasiModal()" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl hover:bg-slate-800 transition cursor-pointer text-xs sm:text-sm shadow">
+                        Tutup Detail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Integrasi API dari config.js -->
+    <script>
+        const cfg = typeof PRESTIZEN_CONFIG !== "undefined" ? PRESTIZEN_CONFIG : {};
+        const API_URL = cfg.apiUrl || "";
+        const SHEET_PRESTASI = (cfg.sheets && cfg.sheets.prestasi) || "Prestasi";
+        const SHEET_LEADERBOARD = (cfg.sheets && cfg.sheets.leaderboard) || "Leaderboard";
+
+        let globalPrestasiData = [];
+        let globalLeaderboardData = [];
+
+        function applyTheme(isDark) {
+            document.body.classList.toggle("dark-mode", isDark);
+
+            const iconDesktop = document.getElementById("themeIconDesktop");
+            const labelDesktop = document.getElementById("themeLabelDesktop");
+            const iconMobile = document.getElementById("themeIconMobile");
+            const labelMobile = document.getElementById("themeLabelMobile");
+
+            if (iconDesktop) {
+                iconDesktop.className = isDark
+                    ? "fa-solid fa-sun text-amber-300 text-xs"
+                    : "fa-solid fa-moon text-amber-300 text-xs";
+            }
+            if (labelDesktop) labelDesktop.innerText = isDark ? "Terang" : "Gelap";
+
+            if (iconMobile) {
+                iconMobile.className = isDark
+                    ? "fa-solid fa-sun text-amber-300 text-xs"
+                    : "fa-solid fa-moon text-amber-300 text-xs";
+            }
+            if (labelMobile) labelMobile.innerText = isDark ? "Terang" : "Gelap";
+        }
+
+        function toggleTheme() {
+            const isCurrentlyDark = document.body.classList.contains("dark-mode");
+            const nextDark = !isCurrentlyDark;
+            localStorage.setItem("prestizen_theme", nextDark ? "dark" : "light");
+            applyTheme(nextDark);
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem("prestizen_theme");
+            applyTheme(saved === "dark");
+        }
+
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('nav-active'));
+            document.querySelectorAll('.m-nav-btn').forEach(btn => btn.classList.remove('nav-active'));
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            const activeMBtn = document.getElementById('mbtn-' + tabId);
+            if (activeBtn) activeBtn.classList.add('nav-active');
+            if (activeMBtn) activeMBtn.classList.add('nav-active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mengambil nilai kolom Kelas / Ekskul
+        function getKelasEkskulValue(item) {
+            return (
+                item['Kelas / Ekskul'] ||
+                item.Kelas ||
+                item.kelas ||
+                item.Ekskul ||
+                '-'
+            ).toString().trim();
+        }
+
+        // Mengambil nilai tanggal dari item (mendukung kolom "Tanggal" maupun fallback "Tahun")
+        function getRawTanggal(item) {
+            return (item.Tanggal || item.tanggal || item.Tahun || '').toString().trim();
+        }
+
+        // Mengubah berbagai format tanggal menjadi timestamp agar bisa diurutkan dengan akurat
+        function parseTanggalToTimestamp(rawDate) {
+            if (!rawDate) return 0;
+
+            if (/^\d{4}$/.test(rawDate)) {
+                return new Date(`${rawDate}-01-01`).getTime();
+            }
+
+            const dmyMatch = rawDate.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (dmyMatch) {
+                const day = dmyMatch[1].padStart(2, '0');
+                const month = dmyMatch[2].padStart(2, '0');
+                const year = dmyMatch[3];
+                const ts = new Date(`${year}-${month}-${day}`).getTime();
+                if (!isNaN(ts)) return ts;
+            }
+
+            const bulanIndo = {
+                januari: '01', februari: '02', maret: '03', april: '04',
+                mei: '05', juni: '06', juli: '07', agustus: '08',
+                september: '09', oktober: '10', november: '11', desember: '12',
+                jan: '01', feb: '02', mar: '03', apr: '04',
+                jun: '06', jul: '07', agu: '08', sep: '09',
+                okt: '10', nov: '11', des: '12'
+            };
+
+            const parts = rawDate.toLowerCase().split(/\s+/);
+            if (parts.length === 3 && bulanIndo[parts[1]]) {
+                const day = parts[0].padStart(2, '0');
+                const month = bulanIndo[parts[1]];
+                const year = parts[2];
+                const ts = new Date(`${year}-${month}-${day}`).getTime();
+                if (!isNaN(ts)) return ts;
+            }
+
+            if (parts.length === 2 && bulanIndo[parts[0]]) {
+                const month = bulanIndo[parts[0]];
+                const year = parts[1];
+                const ts = new Date(`${year}-${month}-01`).getTime();
+                if (!isNaN(ts)) return ts;
+            }
+
+            const parsed = Date.parse(rawDate);
+            return isNaN(parsed) ? 0 : parsed;
+        }
+
+        async function muatDataSheetDB() {
+            if (!API_URL) {
+                console.error("Konfigurasi API tidak ditemukan. Pastikan config.js sudah dimuat.");
+                return;
+            }
+
+            try {
+                let resPrestasi = await fetch(`${API_URL}?sheet=${encodeURIComponent(SHEET_PRESTASI)}`);
+                let dataPrestasi = await resPrestasi.json();
+                
+                globalPrestasiData = Array.isArray(dataPrestasi)
+                    ? dataPrestasi.map((item, index) => {
+                        const tglText = getRawTanggal(item);
+                        const kelasEkskulText = getKelasEkskulValue(item);
+                        return {
+                            ...item,
+                            _originalIndex: index,
+                            _tanggalText: tglText,
+                            _timestamp: parseTanggalToTimestamp(tglText),
+                            _kelasEkskulText: kelasEkskulText
+                        };
+                    })
+                    : [];
+
+                renderHomeCards(globalPrestasiData);
+                filterAndSortPrestasi();
+
+                let resLeaderboard = await fetch(`${API_URL}?sheet=${encodeURIComponent(SHEET_LEADERBOARD)}`);
+                let dataLeaderboard = await resLeaderboard.json();
+                renderLeaderboard(dataLeaderboard);
+
+            } catch (err) {
+                console.error("Gagal memuat data dari Google Sheets:", err);
+            }
+        }
+
+        function renderHomeCards(data) {
+            const homeCards = document.getElementById("home-cards");
+
+            if (!data || data.length === 0) {
+                homeCards.innerHTML = `<p class="text-slate-400 text-sm">Belum ada prestasi terbaru.</p>`;
+                return;
+            }
+
+            const sortedByNewest = [...data].sort((a, b) => {
+                if (b._timestamp !== a._timestamp) return b._timestamp - a._timestamp;
+                return b._originalIndex - a._originalIndex;
+            });
+            const tigaTerbaru = sortedByNewest.slice(0, 3);
+
+            homeCards.innerHTML = tigaTerbaru.map(item => `
+                <div onclick="openPrestasiModal(${item._originalIndex})" class="group bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg hover:border-indigo-200 transition-all duration-300 cursor-pointer flex flex-col">
+                    <div class="relative h-44 md:h-48 bg-slate-100 overflow-hidden">
+                        <img src="${item.Dokumentasi || 'https://via.placeholder.com/400x250'}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" alt="Dokumentasi">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-slate-950/75 backdrop-blur-md text-amber-300 border border-amber-400/30 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                            ${item._tanggalText || '-'}
+                        </span>
+                        <span class="absolute bottom-3 left-3 bg-indigo-600/90 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+                            ${item.Tingkat || 'Prestasi'}
+                        </span>
+                    </div>
+                    <div class="p-4 md:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-sm md:text-base text-slate-900 group-hover:text-indigo-700 transition mb-1.5 line-clamp-2">${item['Nama Lomba'] || '-'}</h3>
+                            <p class="text-xs md:text-sm text-slate-600">${item['Nama Siswa'] || '-'} <span class="text-slate-400">- ${item._kelasEkskulText || ''}</span></p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                            <span>${item.Bidang || 'Prestasi Siswa'}</span>
+                            <span class="text-indigo-600 font-semibold">Detail</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterAndSortPrestasi() {
+            const tableBody = document.getElementById("table-prestasi-body");
+            const searchInput = document.getElementById("searchPrestasiInput");
+            const sortSelect = document.getElementById("sortPrestasiSelect");
+            const clearBtn = document.getElementById("clearSearchBtn");
+
+            const keyword = (searchInput ? searchInput.value : "").toLowerCase().trim();
+            const sortOrder = sortSelect ? sortSelect.value : "newest";
+
+            if (clearBtn) {
+                if (keyword.length > 0) clearBtn.classList.remove("hidden");
+                else clearBtn.classList.add("hidden");
+            }
+
+            if (!globalPrestasiData || globalPrestasiData.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada data prestasi.</td></tr>`;
+                return;
+            }
+
+            let filtered = globalPrestasiData.filter(item => {
+                if (!keyword) return true;
+                const searchableText = [
+                    item['Nama Siswa'],
+                    item._kelasEkskulText,
+                    item.Bidang,
+                    item['Nama Lomba'],
+                    item.Tingkat,
+                    item._tanggalText
+                ].join(' ').toLowerCase();
+                return searchableText.includes(keyword);
+            });
+
+            filtered.sort((a, b) => {
+                if (sortOrder === "newest") {
+                    if (b._timestamp !== a._timestamp) return b._timestamp - a._timestamp;
+                    return b._originalIndex - a._originalIndex;
+                } else {
+                    if (a._timestamp !== b._timestamp) return a._timestamp - b._timestamp;
+                    return a._originalIndex - b._originalIndex;
+                }
+            });
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="p-8 text-center text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-lg mb-2 block text-slate-300"></i>
+                            Tidak ditemukan prestasi yang cocok dengan "<span class="font-semibold text-slate-600">${searchInput.value}</span>"
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = filtered.map((item) => `
+                <tr onclick="openPrestasiModal(${item._originalIndex})" class="hover:bg-indigo-50/60 transition cursor-pointer group">
+                    <td class="p-4 pl-6">
+                        <img src="${item.Dokumentasi || 'https://via.placeholder.com/100'}" class="w-12 h-12 rounded-xl object-cover object-center border border-slate-200 group-hover:scale-105 transition-transform" alt="Dokumentasi">
+                    </td>
+                    <td class="p-4 font-bold text-slate-900 group-hover:text-indigo-700 transition">${item['Nama Siswa'] || '-'}</td>
+                    <td class="p-4 text-slate-600">${item._kelasEkskulText || '-'}</td>
+                    <td class="p-4 text-slate-600">${item.Bidang || '-'}</td>
+                    <td class="p-4 text-slate-800 font-semibold">${item['Nama Lomba'] || '-'}</td>
+                    <td class="p-4"><span class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold px-3 py-1 rounded-full">${item.Tingkat || '-'}</span></td>
+                    <td class="p-4 pr-6 text-slate-500 font-medium whitespace-nowrap">${item._tanggalText || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById("searchPrestasiInput");
+            if (searchInput) {
+                searchInput.value = "";
+                filterAndSortPrestasi();
+                searchInput.focus();
+            }
+        }
+
+        function openPrestasiModal(originalIndex) {
+            const item = globalPrestasiData[originalIndex];
+            if (!item) return;
+
+            document.getElementById('pModalFoto').src = item.Dokumentasi || 'https://via.placeholder.com/600x600';
+            document.getElementById('pModalTingkat').innerText = item.Tingkat || 'Prestasi';
+            document.getElementById('pModalTanggal').innerText = item._tanggalText || '-';
+            document.getElementById('pModalBidang').innerText = item.Bidang || 'Bidang Prestasi';
+            document.getElementById('pModalLomba').innerText = item['Nama Lomba'] || '-';
+            document.getElementById('pModalSiswa').innerText = item['Nama Siswa'] || '-';
+            document.getElementById('pModalKelas').innerText = item._kelasEkskulText || '-';
+
+            document.getElementById('prestasiModal').classList.remove('hidden');
+        }
+
+        function closePrestasiModal() {
+            document.getElementById('prestasiModal').classList.add('hidden');
+        }
+
+        function renderLeaderboard(data) {
+            const list = document.getElementById("leaderboard-list");
+
+            if (!data || data.length === 0) {
+                list.innerHTML = `<p class="text-slate-400 text-sm">Belum ada data leaderboard.</p>`;
+                return;
+            }
+
+            globalLeaderboardData = data.sort((a, b) => Number(b.Poin_bersih || 0) - Number(a.Poin_bersih || 0));
+
+            list.innerHTML = globalLeaderboardData.slice(0, 3).map((item, idx) => {
+                let badgeStyle = '';
+                let rankBg = '';
+                let rankText = '';
+
+                if (idx === 0) {
+                    badgeStyle = 'bg-amber-100 text-amber-800 border border-amber-300';
+                    rankBg = 'bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 shadow-amber-300/50';
+                    rankText = 'Top 1';
+                } else if (idx === 1) {
+                    badgeStyle = 'bg-slate-200 text-slate-800 border border-slate-300';
+                    rankBg = 'bg-gradient-to-br from-slate-300 to-slate-400 text-slate-900 shadow-slate-300/50';
+                    rankText = 'Top 2';
+                } else {
+                    badgeStyle = 'bg-orange-100 text-orange-800 border border-orange-300';
+                    rankBg = 'bg-gradient-to-br from-amber-700 to-amber-900 text-amber-100 shadow-amber-900/30';
+                    rankText = 'Top 3';
+                }
+
+                return `
+                    <div onclick="openModal(${idx})" class="flex items-center justify-between p-3.5 md:p-4 bg-slate-50 border border-slate-200/80 rounded-2xl hover:bg-indigo-50/80 hover:border-indigo-200 hover:shadow-md transition-all duration-200 cursor-pointer gap-2">
+                        <div class="flex items-center space-x-3 min-w-0">
+                            <img src="${item.Foto || 'https://via.placeholder.com/100'}" alt="Foto Siswa" class="w-11 h-11 md:w-12 md:h-12 rounded-xl object-cover object-center border border-slate-200 shadow-sm shrink-0">
+                            
+                            <div class="w-7 h-7 md:w-8 md:h-8 rounded-xl ${rankBg} font-extrabold flex items-center justify-center text-xs shrink-0 shadow-sm">
+                                ${idx + 1}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center space-x-2 flex-wrap">
+                                    <h4 class="font-bold text-sm md:text-base text-slate-900 truncate max-w-[130px] md:max-w-none">${item.Nama || '-'}</h4>
+                                    <span class="text-[11px] md:text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md shrink-0">${item.Kelas || ''}</span>
+                                </div>
+                                <p class="text-[11px] md:text-xs text-slate-500 mt-0.5">Total Skor: <strong class="text-indigo-600">${item.Poin_bersih || 0}</strong></p>
+                            </div>
+                        </div>
+                        
+                        <span class="text-[10px] md:text-xs font-bold px-2.5 py-1 rounded-full ${badgeStyle} shrink-0">
+                            ${rankText}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openModal(index) {
+            const item = globalLeaderboardData[index];
+            if (!item) return;
+
+            document.getElementById('modalFoto').src = item.Foto || 'https://via.placeholder.com/100';
+            document.getElementById('modalNama').innerText = item.Nama || '-';
+            document.getElementById('modalKelas').innerText = `Kelas: ${item.Kelas || '-'}`;
+            document.getElementById('modalSkor').innerText = item.Poin_bersih || '0';
+
+            let badgeEl = document.getElementById('modalRankBadge');
+            if (index === 0) {
+                badgeEl.className = "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-amber-400 text-slate-950";
+                badgeEl.innerText = "Top 1";
+            } else if (index === 1) {
+                badgeEl.className = "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-slate-300 text-slate-900";
+                badgeEl.innerText = "Top 2";
+            } else {
+                badgeEl.className = "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-amber-800 text-amber-100";
+                badgeEl.innerText = "Top 3";
+            }
+
+            document.getElementById('studentModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('studentModal').classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closePrestasiModal();
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            initTheme();
+            muatDataSheetDB();
+        });
+    </script>
+</body>
+</html>
