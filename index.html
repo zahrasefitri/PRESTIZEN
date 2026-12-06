@@ -11,8 +11,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Konfigurasi API Terpisah -->
-    <script src="config.js"></script>
     
     <style>
         html {
@@ -478,12 +476,8 @@
         </div>
     </div>
 
-    <!-- Script Integrasi API dari config.js -->
+    <!-- Script Integrasi API melalui Vercel Serverless Function -->
     <script>
-        const cfg = typeof PRESTIZEN_CONFIG !== "undefined" ? PRESTIZEN_CONFIG : {};
-        const API_URL = cfg.apiUrl || "";
-        const SHEET_PRESTASI = (cfg.sheets && cfg.sheets.prestasi) || "Prestasi";
-        const SHEET_LEADERBOARD = (cfg.sheets && cfg.sheets.leaderboard) || "Leaderboard";
 
         let globalPrestasiData = [];
         let globalLeaderboardData = [];
@@ -602,15 +596,11 @@
         }
 
         async function muatDataSheetDB() {
-            if (!API_URL) {
-                console.error("Konfigurasi API tidak ditemukan. Pastikan config.js sudah dimuat.");
-                return;
-            }
-
             try {
-                let resPrestasi = await fetch(`${API_URL}?sheet=${encodeURIComponent(SHEET_PRESTASI)}`);
-                let dataPrestasi = await resPrestasi.json();
-                
+                const resPrestasi = await fetch("/api/data?sheet=Prestasi", { cache: "no-store" });
+                if (!resPrestasi.ok) throw new Error("Gagal mengambil data prestasi (HTTP " + resPrestasi.status + ").");
+                const dataPrestasi = await resPrestasi.json();
+
                 globalPrestasiData = Array.isArray(dataPrestasi)
                     ? dataPrestasi.map((item, index) => {
                         const tglText = getRawTanggal(item);
@@ -628,12 +618,18 @@
                 renderHomeCards(globalPrestasiData);
                 filterAndSortPrestasi();
 
-                let resLeaderboard = await fetch(`${API_URL}?sheet=${encodeURIComponent(SHEET_LEADERBOARD)}`);
-                let dataLeaderboard = await resLeaderboard.json();
+                const resLeaderboard = await fetch("/api/data?sheet=Leaderboard", { cache: "no-store" });
+                if (!resLeaderboard.ok) throw new Error("Gagal mengambil leaderboard (HTTP " + resLeaderboard.status + ").");
+                const dataLeaderboard = await resLeaderboard.json();
                 renderLeaderboard(dataLeaderboard);
-
             } catch (err) {
-                console.error("Gagal memuat data dari Google Sheets:", err);
+                console.error("Gagal memuat data dari server:", err);
+                const homeCards = document.getElementById("home-cards");
+                const tableBody = document.getElementById("table-prestasi-body");
+                const leaderboardList = document.getElementById("leaderboard-list");
+                if (homeCards) homeCards.innerHTML = '<p class="text-rose-500 text-sm">Data belum dapat dimuat. Silakan coba lagi nanti.</p>';
+                if (tableBody) tableBody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-rose-500">Data prestasi belum dapat dimuat.</td></tr>';
+                if (leaderboardList) leaderboardList.innerHTML = '<p class="text-rose-500 text-sm">Leaderboard belum dapat dimuat.</p>';
             }
         }
 
