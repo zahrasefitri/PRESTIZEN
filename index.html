@@ -597,7 +597,7 @@
 
         async function muatDataSheetDB() {
             try {
-                const resPrestasi = await fetch("/api/data?sheet=Prestasi", { cache: "no-store" });
+                const resPrestasi = await fetch("https://soft-unit-05ef.zahrasefitri0.workers.dev/?sheet=Prestasi", { cache: "no-store" });
                 if (!resPrestasi.ok) throw new Error("Gagal mengambil data prestasi (HTTP " + resPrestasi.status + ").");
                 const dataPrestasi = await resPrestasi.json();
 
@@ -618,7 +618,7 @@
                 renderHomeCards(globalPrestasiData);
                 filterAndSortPrestasi();
 
-                const resLeaderboard = await fetch("/api/data?sheet=Leaderboard", { cache: "no-store" });
+                const resLeaderboard = await fetch("https://soft-unit-05ef.zahrasefitri0.workers.dev/?sheet=Leaderboard", { cache: "no-store" });
                 if (!resLeaderboard.ok) throw new Error("Gagal mengambil leaderboard (HTTP " + resLeaderboard.status + ").");
                 const dataLeaderboard = await resLeaderboard.json();
                 renderLeaderboard(dataLeaderboard);
