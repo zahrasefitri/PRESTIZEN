@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PRESTIZEN - SMKN 10 Jakarta</title>
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="[https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4](https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4)"></script>
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
     <!-- Google Fonts Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
     
     <style>
         html {
@@ -68,6 +68,26 @@
             background-color: #312e81;
             color: #fde047;
             border-color: #4338ca;
+        }
+
+        /* ================= PODIUM LEADERBOARD ================= */
+        .podium-stage {
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.14), rgba(241, 245, 249, 0.9) 70%);
+        }
+        body.dark-mode .podium-stage {
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22), rgba(15, 23, 42, 0.95) 75%);
+        }
+        .podium-block-1 {
+            background: linear-gradient(180deg, #fde047 0%, #facc15 55%, #eab308 100%);
+            box-shadow: 0 12px 28px -8px rgba(234, 179, 8, 0.45);
+        }
+        .podium-block-2 {
+            background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 60%, #94a3b8 100%);
+            box-shadow: 0 10px 24px -8px rgba(148, 163, 184, 0.35);
+        }
+        .podium-block-3 {
+            background: linear-gradient(180deg, #fed7aa 0%, #fdba74 60%, #fb923c 100%);
+            box-shadow: 0 10px 24px -8px rgba(251, 146, 60, 0.35);
         }
 
         /* ================= MODE GELAP ================= */
@@ -306,7 +326,7 @@
                     <div class="w-1.5 h-6 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></div>
                     <h2 class="text-xl md:text-2xl font-extrabold section-title-gradient">Leaderboard Siswa</h2>
                 </div>
-                <p class="text-slate-500 text-xs md:text-sm pl-4">8 Poin Teratas Berdasarkan Poin Bersih (3 Teratas & 5 Peringkat Berikutnya)</p>
+                <p class="text-slate-500 text-xs md:text-sm pl-4">8 Poin Teratas Berdasarkan Poin Bersih (Ketuk kartu atau baris untuk detail)</p>
             </div>
             
             <div id="leaderboard-list" class="space-y-6">
@@ -451,12 +471,12 @@
 
     <!-- Script Integrasi API -->
     <script>
-        const API_ENDPOINT = "https://soft-unit-05ef.zahrasefitri0.workers.dev";
+        const API_ENDPOINT = "[https://soft-unit-05ef.zahrasefitri0.workers.dev](https://soft-unit-05ef.zahrasefitri0.workers.dev)";
         const SHEET_PRESTASI = "Prestasi";
         const SHEET_LEADERBOARD = "Leaderboard";
-        const FALLBACK_RECT_IMG = "https://via.placeholder.com/400x250?text=Dokumentasi";
-        const FALLBACK_SQUARE_IMG = "https://via.placeholder.com/400x400?text=Dokumentasi";
-        const FALLBACK_AVATAR_IMG = "https://via.placeholder.com/120?text=Foto";
+        const FALLBACK_RECT_IMG = "[https://via.placeholder.com/400x250?text=Dokumentasi](https://via.placeholder.com/400x250?text=Dokumentasi)";
+        const FALLBACK_SQUARE_IMG = "[https://via.placeholder.com/400x400?text=Dokumentasi](https://via.placeholder.com/400x400?text=Dokumentasi)";
+        const FALLBACK_AVATAR_IMG = "[https://via.placeholder.com/120?text=Foto](https://via.placeholder.com/120?text=Foto)";
 
         let globalPrestasiData = [];
         let globalLeaderboardData = [];
@@ -829,79 +849,92 @@
 
             globalLeaderboardData = sortedTopEight;
 
-            const topThree = sortedTopEight.slice(0, 3);
-            const nextFive = sortedTopEight.slice(3, 8);
-            const maxScore = Math.max(1, Number(sortedTopEight[0]?.Poin_bersih || 1));
-
-            const topStyles = [
+            // Susunan Podium: Kiri = Peringkat 2 (index 1), Tengah = Peringkat 1 (index 0), Kanan = Peringkat 3 (index 2)
+            const podiumOrder = [
                 {
-                    label: "01",
-                    tag: "JUARA 1",
-                    ring: "ring-2 ring-amber-400/70 border-amber-300",
-                    badge: "bg-amber-400 text-slate-950",
-                    bar: "bg-gradient-to-r from-amber-400 to-yellow-500",
-                    crown: `<i class="fa-solid fa-crown text-amber-400 text-xs"></i>`
+                    index: 1,
+                    rank: 2,
+                    heightClass: "h-24 sm:h-28 md:h-32",
+                    blockClass: "podium-block-2",
+                    avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
+                    ringClass: "ring-4 ring-slate-300",
+                    pillClass: "bg-slate-700 text-white",
+                    numColor: "text-slate-700/80",
+                    crown: ""
                 },
                 {
-                    label: "02",
-                    tag: "PERINGKAT 2",
-                    ring: "border-slate-300",
-                    badge: "bg-slate-200 text-slate-800",
-                    bar: "bg-gradient-to-r from-slate-400 to-slate-500",
-                    crown: `<i class="fa-solid fa-medal text-slate-400 text-xs"></i>`
+                    index: 0,
+                    rank: 1,
+                    heightClass: "h-32 sm:h-36 md:h-44",
+                    blockClass: "podium-block-1",
+                    avatarSize: "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24",
+                    ringClass: "ring-4 ring-amber-400",
+                    pillClass: "bg-amber-400 text-slate-950",
+                    numColor: "text-amber-900/80",
+                    crown: `<i class="fa-solid fa-crown text-amber-400 text-lg sm:text-xl md:text-2xl drop-shadow mb-1"></i>`
                 },
                 {
-                    label: "03",
-                    tag: "PERINGKAT 3",
-                    ring: "border-orange-200",
-                    badge: "bg-orange-100 text-orange-800",
-                    bar: "bg-gradient-to-r from-orange-400 to-amber-600",
-                    crown: `<i class="fa-solid fa-award text-orange-500 text-xs"></i>`
+                    index: 2,
+                    rank: 3,
+                    heightClass: "h-20 sm:h-24 md:h-28",
+                    blockClass: "podium-block-3",
+                    avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
+                    ringClass: "ring-4 ring-orange-300",
+                    pillClass: "bg-orange-500 text-white",
+                    numColor: "text-orange-950/75",
+                    crown: ""
                 }
-            ];
+            ].filter(slot => sortedTopEight[slot.index]);
 
-            const topThreeHtml = `
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    ${topThree.map((item, idx) => {
-                        const st = topStyles[idx] || topStyles[2];
-                        const poin = Number(item.Poin_bersih || 0);
-                        const pct = Math.min(100, Math.round((poin / maxScore) * 100));
-                        const foto = escapeHtml(safeImageUrl(item.Foto, FALLBACK_AVATAR_IMG));
-                        const nama = escapeHtml(cleanText(item.Nama) || '-');
-                        const kelas = escapeHtml(cleanText(item.Kelas) || '-');
+            const podiumHtml = `
+                <div class="podium-stage rounded-3xl border border-slate-200 px-3 pt-6 pb-0 sm:px-6 sm:pt-8 shadow-sm overflow-hidden">
+                    <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 items-end max-w-3xl mx-auto">
+                        ${podiumOrder.map(slot => {
+                            const item = sortedTopEight[slot.index];
+                            const poin = Number(item.Poin_bersih || 0);
+                            const foto = escapeHtml(safeImageUrl(item.Foto, FALLBACK_AVATAR_IMG));
+                            const nama = escapeHtml(cleanText(item.Nama) || '-');
+                            const kelas = escapeHtml(cleanText(item.Kelas) || '-');
 
-                        return `
-                            <div onclick="openModal(${idx})" class="bg-white rounded-2xl p-4 md:p-5 border ${st.ring} shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-4">
-                                <div class="flex items-start justify-between gap-2">
-                                    <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-1 rounded-full ${st.badge}">
-                                        ${st.crown}
-                                        <span>${st.tag}</span>
-                                    </span>
-                                    <span class="text-xs font-extrabold text-slate-400">#${st.label}</span>
-                                </div>
+                            return `
+                                <div onclick="openModal(${slot.index})" class="group flex flex-col items-center text-center cursor-pointer">
+                                    ${slot.crown}
+                                    <div class="relative mb-2.5">
+                                        <img src="${foto}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_IMG}';" alt="${nama}" class="${slot.avatarSize} rounded-full object-cover object-center ${slot.ringClass} shadow-md bg-white group-hover:scale-105 transition-transform">
+                                        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow ${slot.pillClass}">
+                                            #${slot.rank}
+                                        </span>
+                                    </div>
 
-                                <div class="flex items-center gap-3.5">
-                                    <img src="${foto}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_IMG}';" alt="${nama}" class="w-14 h-14 rounded-2xl object-cover object-center border border-slate-200 shrink-0">
-                                    <div class="min-w-0">
-                                        <h3 class="font-extrabold text-sm md:text-base text-slate-900 truncate">${nama}</h3>
-                                        <p class="text-xs font-semibold text-indigo-600 mt-0.5">${kelas}</p>
+                                    <h3 class="font-extrabold text-xs sm:text-sm md:text-base text-slate-900 line-clamp-1 max-w-full px-1 group-hover:text-indigo-600 transition">
+                                        ${nama}
+                                    </h3>
+                                    <p class="text-[10px] sm:text-xs font-semibold text-indigo-600 truncate max-w-full px-1">
+                                        ${kelas}
+                                    </p>
+
+                                    <div class="mt-1.5 mb-3 inline-flex items-center gap-1 bg-white/90 border border-slate-200 px-2.5 py-0.5 rounded-full shadow-xs">
+                                        <i class="fa-solid fa-star text-amber-400 text-[10px]"></i>
+                                        <span class="text-[11px] sm:text-xs font-extrabold text-slate-900 tabular-nums">${poin.toLocaleString('id-ID')}</span>
+                                    </div>
+
+                                    <div class="w-full ${slot.heightClass} ${slot.blockClass} rounded-t-2xl flex flex-col items-center justify-center relative border-t border-white/50">
+                                        <span class="text-2xl sm:text-3xl md:text-4xl font-black ${slot.numColor} select-none">
+                                            ${slot.rank}
+                                        </span>
+                                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${slot.numColor} opacity-80">
+                                            Juara ${slot.rank}
+                                        </span>
                                     </div>
                                 </div>
-
-                                <div class="space-y-1.5 pt-2 border-t border-slate-100">
-                                    <div class="flex items-baseline justify-between">
-                                        <span class="text-[11px] font-medium text-slate-500">Poin Bersih</span>
-                                        <span class="text-base font-extrabold text-slate-900 tabular-nums">${poin.toLocaleString('id-ID')}</span>
-                                    </div>
-                                    <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                                        <div class="h-full rounded-full ${st.bar}" style="width: ${pct}%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('')}
+                            `;
+                        }).join('')}
+                    </div>
                 </div>
             `;
+
+            const nextFive = sortedTopEight.slice(3, 8);
+            const maxScore = Math.max(1, Number(sortedTopEight[0]?.Poin_bersih || 1));
 
             const nextFiveHtml = nextFive.length > 0 ? `
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -924,7 +957,7 @@
                                         <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums">
                                             ${realIndex + 1}
                                         </span>
-                                        <img src="${foto}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_IMG}';" alt="${nama}" class="w-10 h-10 rounded-xl object-cover object-center border border-slate-200 shrink-0">
+                                        <img src="${foto}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_IMG}';" alt="${nama}" class="w-10 h-10 rounded-full object-cover object-center border border-slate-200 shrink-0">
                                         <div class="min-w-0">
                                             <p class="font-bold text-xs md:text-sm text-slate-900 truncate">${nama}</p>
                                             <p class="text-[11px] text-slate-500 truncate">${kelas}</p>
@@ -946,7 +979,7 @@
                 </div>
             ` : '';
 
-            container.innerHTML = topThreeHtml + nextFiveHtml;
+            container.innerHTML = podiumHtml + nextFiveHtml;
         }
 
         function openModal(index) {
@@ -959,9 +992,9 @@
             badgeEl.className = rank === 1
                 ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-amber-400 text-slate-950"
                 : rank === 2
-                ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-slate-200 text-slate-900"
+                ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-slate-600 text-white"
                 : rank === 3
-                ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-orange-200 text-orange-950"
+                ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-orange-500 text-white"
                 : "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-indigo-500 text-white";
 
             const fotoEl = document.getElementById('modalFoto');
@@ -983,4 +1016,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]
