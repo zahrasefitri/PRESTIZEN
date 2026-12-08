@@ -97,7 +97,6 @@
         body.dark-mode .border-slate-100 {
             border-color: #243044 !important;
         }
-        /* Hilangkan garis putih pemisah antar baris di mode gelap */
         body.dark-mode .divide-y > :not([hidden]) ~ :not([hidden]),
         body.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
         body.dark-mode tbody tr,
@@ -307,7 +306,7 @@
                     <div class="w-1.5 h-6 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></div>
                     <h2 class="text-xl md:text-2xl font-extrabold section-title-gradient">Leaderboard Siswa</h2>
                 </div>
-                <p class="text-slate-500 text-xs md:text-sm pl-4">3 Peringkat Teratas & 5 Peringkat Berikutnya Berdasarkan Poin Bersih (Ketuk untuk melihat detail)</p>
+                <p class="text-slate-500 text-xs md:text-sm pl-4">8 Poin Teratas Berdasarkan Poin Bersih (3 Teratas & 5 Peringkat Berikutnya)</p>
             </div>
             
             <div id="leaderboard-list" class="space-y-6">
@@ -790,13 +789,16 @@
                 return;
             }
 
-            globalLeaderboardData = [...data].sort(
-                (a, b) => Number(b.Poin_bersih || 0) - Number(a.Poin_bersih || 0)
-            );
+            // Ambil hanya 8 poin teratas dari database
+            const sortedTopEight = [...data]
+                .sort((a, b) => Number(b.Poin_bersih || 0) - Number(a.Poin_bersih || 0))
+                .slice(0, 8);
 
-            const topThree = globalLeaderboardData.slice(0, 3);
-            const nextFive = globalLeaderboardData.slice(3, 8);
-            const maxScore = Math.max(1, Number(globalLeaderboardData[0]?.Poin_bersih || 1));
+            globalLeaderboardData = sortedTopEight;
+
+            const topThree = sortedTopEight.slice(0, 3);
+            const nextFive = sortedTopEight.slice(3, 8);
+            const maxScore = Math.max(1, Number(sortedTopEight[0]?.Poin_bersih || 1));
 
             const topStyles = [
                 {
