@@ -90,6 +90,15 @@
             box-shadow: 0 10px 24px -8px rgba(251, 146, 60, 0.35);
         }
 
+        .medal-badge {
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+        }
+        body.dark-mode .medal-badge {
+            background-color: #1e293b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
         .podium-points-pill {
             background-color: rgba(255, 255, 255, 0.95);
             border: 1px solid #e2e8f0;
@@ -380,7 +389,7 @@
                 </button>
                 <div class="relative inline-block mx-auto mb-2.5">
                     <img id="modalFoto" src="" alt="Foto Siswa" class="w-24 h-24 rounded-2xl object-cover object-center border-4 border-white/20 shadow-lg mx-auto">
-                    <span id="modalRankBadge" class="absolute -bottom-2 -right-2 text-sm font-extrabold px-2.5 py-0.5 rounded-full shadow"></span>
+                    <span id="modalRankBadge" class="absolute -bottom-2 -right-2 text-sm font-extrabold px-2.5 py-0.5 rounded-full"></span>
                 </div>
                 <h3 id="modalNama" class="text-lg font-extrabold tracking-tight"></h3>
                 <p id="modalKelas" class="text-xs text-indigo-200 mt-0.5"></p>
@@ -842,7 +851,7 @@
                     blockClass: "podium-block-2",
                     avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
                     ringClass: "ring-4 ring-slate-300",
-                    pillClass: "bg-slate-800 text-white border border-slate-300/40",
+                    pillClass: "medal-badge border border-slate-300",
                     pillContent: "🥈",
                     numColor: "text-slate-700/80",
                     topIcon: ""
@@ -854,7 +863,7 @@
                     blockClass: "podium-block-1",
                     avatarSize: "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24",
                     ringClass: "ring-4 ring-amber-400",
-                    pillClass: "bg-slate-900 text-amber-300 border border-amber-400/50",
+                    pillClass: "medal-badge border border-amber-400",
                     pillContent: "🥇",
                     numColor: "text-amber-900/80",
                     topIcon: `<i class="fa-solid fa-crown text-amber-400 text-lg sm:text-xl md:text-2xl drop-shadow mb-1"></i>`
@@ -866,7 +875,7 @@
                     blockClass: "podium-block-3",
                     avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
                     ringClass: "ring-4 ring-orange-300",
-                    pillClass: "bg-slate-900 text-orange-300 border border-orange-400/50",
+                    pillClass: "medal-badge border border-orange-300",
                     pillContent: "🥉",
                     numColor: "text-orange-950/75",
                     topIcon: ""
@@ -888,7 +897,7 @@
                                     ${slot.topIcon}
                                     <div class="relative mb-2.5">
                                         <img src="${foto}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_IMG}';" alt="${nama}" class="${slot.avatarSize} rounded-full object-cover object-center ${slot.ringClass} shadow-md bg-white group-hover:scale-105 transition-transform">
-                                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 text-sm leading-none px-2.5 py-1 rounded-full shadow-md inline-flex items-center justify-center whitespace-nowrap ${slot.pillClass}">
+                                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 text-sm leading-none px-2.5 py-1 rounded-full inline-flex items-center justify-center whitespace-nowrap ${slot.pillClass}">
                                             ${slot.pillContent}
                                         </span>
                                     </div>
@@ -977,11 +986,11 @@
             const badgeEl = document.getElementById('modalRankBadge');
             badgeEl.innerText = getRankMedal(rank);
             badgeEl.className = rank === 1
-                ? "absolute -bottom-2 -right-2 text-sm leading-none font-extrabold px-2.5 py-1 rounded-full shadow-md bg-slate-900 text-amber-300 border border-amber-400/50"
+                ? "absolute -bottom-2 -right-2 text-sm leading-none font-extrabold px-2.5 py-1 rounded-full medal-badge border border-amber-400"
                 : rank === 2
-                ? "absolute -bottom-2 -right-2 text-sm leading-none font-extrabold px-2.5 py-1 rounded-full shadow-md bg-slate-800 text-white border border-slate-300/40"
+                ? "absolute -bottom-2 -right-2 text-sm leading-none font-extrabold px-2.5 py-1 rounded-full medal-badge border border-slate-300"
                 : rank === 3
-                ? "absolute -bottom-2 -right-2 text-sm leading-none font-extrabold px-2.5 py-1 rounded-full shadow-md bg-slate-900 text-orange-300 border border-orange-400/50"
+                ? "absolute -bottom-2 -right-2 text-sm leading-none font-extrabold px-2.5 py-1 rounded-full medal-badge border border-orange-300"
                 : "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-indigo-500 text-white";
 
             const fotoEl = document.getElementById('modalFoto');
