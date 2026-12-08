@@ -101,6 +101,16 @@
             color: #fef08a;
         }
 
+        .rank-list-item + .rank-list-item {
+            border-top: 1px solid #f1f5f9;
+        }
+        body.dark-mode .rank-list-item + .rank-list-item {
+            border-top: 1px solid #243044 !important;
+        }
+        body.dark-mode .rank-list-item:hover {
+            background-color: #1a2438 !important;
+        }
+
         /* ================= MODE GELAP ================= */
         body.dark-mode {
             background-color: #090d16;
@@ -826,8 +836,9 @@
                     avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
                     ringClass: "ring-4 ring-slate-300",
                     pillClass: "bg-slate-700 text-white",
+                    pillContent: "#2",
                     numColor: "text-slate-700/80",
-                    medalIcon: ""
+                    topIcon: ""
                 },
                 {
                     index: 0,
@@ -837,8 +848,9 @@
                     avatarSize: "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24",
                     ringClass: "ring-4 ring-amber-400",
                     pillClass: "bg-amber-400 text-slate-950",
+                    pillContent: `<i class="fa-solid fa-medal text-[9px] mr-0.5"></i>#1`,
                     numColor: "text-amber-900/80",
-                    medalIcon: `<i class="fa-solid fa-medal text-amber-400 text-lg sm:text-xl md:text-2xl drop-shadow mb-1"></i>`
+                    topIcon: `<i class="fa-solid fa-crown text-amber-400 text-lg sm:text-xl md:text-2xl drop-shadow mb-1"></i>`
                 },
                 {
                     index: 2,
@@ -848,8 +860,9 @@
                     avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
                     ringClass: "ring-4 ring-orange-300",
                     pillClass: "bg-orange-500 text-white",
+                    pillContent: "#3",
                     numColor: "text-orange-950/75",
-                    medalIcon: ""
+                    topIcon: ""
                 }
             ].filter(slot => sortedTopEight[slot.index]);
 
@@ -865,11 +878,11 @@
 
                             return `
                                 <div onclick="openModal(${slot.index})" class="group flex flex-col items-center text-center cursor-pointer">
-                                    ${slot.medalIcon}
+                                    ${slot.topIcon}
                                     <div class="relative mb-2.5">
                                         <img src="${foto}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_IMG}';" alt="${nama}" class="${slot.avatarSize} rounded-full object-cover object-center ${slot.ringClass} shadow-md bg-white group-hover:scale-105 transition-transform">
-                                        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow ${slot.pillClass}">
-                                            #${slot.rank}
+                                        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow inline-flex items-center whitespace-nowrap ${slot.pillClass}">
+                                            ${slot.pillContent}
                                         </span>
                                     </div>
 
@@ -909,7 +922,7 @@
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Peringkat 4 – ${3 + nextFive.length}</span>
                         <span class="text-[11px] text-slate-400">Ketuk baris untuk detail</span>
                     </div>
-                    <div class="divide-y divide-slate-100">
+                    <div>
                         ${nextFive.map((item, i) => {
                             const realIndex = i + 3;
                             const poin = Number(item.Poin_bersih || 0);
@@ -919,7 +932,7 @@
                             const kelas = escapeHtml(cleanText(item.Kelas) || '-');
 
                             return `
-                                <div onclick="openModal(${realIndex})" class="px-4 md:px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 transition cursor-pointer">
+                                <div onclick="openModal(${realIndex})" class="rank-list-item px-4 md:px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 transition cursor-pointer">
                                     <div class="flex items-center gap-3 min-w-0">
                                         <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums">
                                             ${realIndex + 1}
@@ -983,4 +996,3 @@
     </script>
 </body>
 </html>
-```[cite: 1, 7]
