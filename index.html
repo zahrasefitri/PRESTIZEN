@@ -313,7 +313,7 @@
                     <div class="w-1.5 h-6 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></div>
                     <h2 class="text-xl md:text-2xl font-extrabold section-title-gradient">Leaderboard Siswa</h2>
                 </div>
-                <p class="text-slate-500 text-xs md:text-sm pl-4">8 Poin Teratas Berdasarkan Poin Bersih (Ketuk kartu atau baris untuk detail)</p>
+                <p class="text-slate-500 text-xs md:text-sm pl-4">Peringkat siswa berprestasi (Ketuk kartu podium atau baris untuk melihat detail)</p>
             </div>
             
             <div id="leaderboard-list" class="space-y-6">
@@ -380,7 +380,7 @@
                 </button>
                 <div class="relative inline-block mx-auto mb-2.5">
                     <img id="modalFoto" src="" alt="Foto Siswa" class="w-24 h-24 rounded-2xl object-cover object-center border-4 border-white/20 shadow-lg mx-auto">
-                    <span id="modalRankBadge" class="absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow"></span>
+                    <span id="modalRankBadge" class="absolute -bottom-2 -right-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow"></span>
                 </div>
                 <h3 id="modalNama" class="text-lg font-extrabold tracking-tight"></h3>
                 <p id="modalKelas" class="text-xs text-indigo-200 mt-0.5"></p>
@@ -476,6 +476,13 @@
                 return cleaned;
             }
             return fallback;
+        }
+
+        function getRankMedal(rank) {
+            if (rank === 1) return "🥇";
+            if (rank === 2) return "🥈";
+            if (rank === 3) return "🥉";
+            return `#${rank}`;
         }
 
         function applyTheme(isDark) {
@@ -836,7 +843,7 @@
                     avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
                     ringClass: "ring-4 ring-slate-300",
                     pillClass: "bg-slate-700 text-white",
-                    pillContent: "#2",
+                    pillContent: "🥈",
                     numColor: "text-slate-700/80",
                     topIcon: ""
                 },
@@ -848,7 +855,7 @@
                     avatarSize: "w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24",
                     ringClass: "ring-4 ring-amber-400",
                     pillClass: "bg-amber-400 text-slate-950",
-                    pillContent: `<i class="fa-solid fa-medal text-[9px] mr-0.5"></i>#1`,
+                    pillContent: "🥇",
                     numColor: "text-amber-900/80",
                     topIcon: `<i class="fa-solid fa-crown text-amber-400 text-lg sm:text-xl md:text-2xl drop-shadow mb-1"></i>`
                 },
@@ -860,7 +867,7 @@
                     avatarSize: "w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20",
                     ringClass: "ring-4 ring-orange-300",
                     pillClass: "bg-orange-500 text-white",
-                    pillContent: "#3",
+                    pillContent: "🥉",
                     numColor: "text-orange-950/75",
                     topIcon: ""
                 }
@@ -881,7 +888,7 @@
                                     ${slot.topIcon}
                                     <div class="relative mb-2.5">
                                         <img src="${foto}" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR_IMG}';" alt="${nama}" class="${slot.avatarSize} rounded-full object-cover object-center ${slot.ringClass} shadow-md bg-white group-hover:scale-105 transition-transform">
-                                        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow inline-flex items-center whitespace-nowrap ${slot.pillClass}">
+                                        <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-2 py-0.5 rounded-full shadow inline-flex items-center justify-center whitespace-nowrap ${slot.pillClass}">
                                             ${slot.pillContent}
                                         </span>
                                     </div>
@@ -968,13 +975,13 @@
 
             const rank = index + 1;
             const badgeEl = document.getElementById('modalRankBadge');
-            badgeEl.innerText = `#${rank}`;
+            badgeEl.innerText = getRankMedal(rank);
             badgeEl.className = rank === 1
-                ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-amber-400 text-slate-950"
+                ? "absolute -bottom-2 -right-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow bg-amber-400 text-slate-950"
                 : rank === 2
-                ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-slate-600 text-white"
+                ? "absolute -bottom-2 -right-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow bg-slate-600 text-white"
                 : rank === 3
-                ? "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-orange-500 text-white"
+                ? "absolute -bottom-2 -right-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow bg-orange-500 text-white"
                 : "absolute -bottom-2 -right-2 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow bg-indigo-500 text-white";
 
             const fotoEl = document.getElementById('modalFoto');
@@ -996,3 +1003,4 @@
     </script>
 </body>
 </html>
+Silakan langsung di-deploy ke Vercel—kalau masih ada detail kecil yang mau diubah lagi, kabari aja ya.
