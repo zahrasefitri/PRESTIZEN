@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PRESTIZEN - SMKN 10 Jakarta</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="[https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4](https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4)"></script>
-    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+    <!-- Tailwind CSS v3 CDN (lebih stabil untuk single-file HTML) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts Plus Jakarta Sans -->
-    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-    <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         html {
@@ -21,7 +26,6 @@
             font-family: 'Plus Jakarta Sans', sans-serif !important;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
-        /* Sembunyikan scrollbar menu mobile */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -29,7 +33,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Styling Gradasi Emas Menyala untuk PRESTIZEN */
         .brand-gold {
             background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #ca8a04 100%);
             -webkit-background-clip: text;
@@ -37,13 +40,11 @@
             font-weight: 800;
             letter-spacing: 0.05em;
         }
-        /* Styling Gradasi Warna Menarik untuk Judul Section (H2) */
         .section-title-gradient {
             background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #6d28d9 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* Kelas Tombol Navbar Aktif & Hover */
         .nav-btn {
             color: #cbd5e1;
             transition: all 0.2s ease-in-out;
@@ -57,7 +58,6 @@
             color: #fde047 !important;
             border-color: #4338ca !important;
         }
-        /* Mobile Menu Button Style */
         .m-nav-btn {
             background-color: #0f172a;
             border: 1px solid #1e293b;
@@ -104,32 +104,13 @@
             background-color: #111827 !important;
             color: #e2e8f0 !important;
         }
-        body.dark-mode .bg-slate-50 {
-            background-color: #1e293b !important;
-        }
+        body.dark-mode .bg-slate-50,
         body.dark-mode .bg-slate-100 {
             background-color: #1e293b !important;
         }
         body.dark-mode .border-slate-200,
-        body.dark-mode .border-slate-200\/80,
-        body.dark-mode .border-slate-200\/70,
-        body.dark-mode .border-slate-200\/60,
         body.dark-mode .border-slate-100 {
             border-color: #243044 !important;
-        }
-        body.dark-mode .divide-y > :not([hidden]) ~ :not([hidden]),
-        body.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-        body.dark-mode tbody tr,
-        body.dark-mode tbody td,
-        body.dark-mode thead th {
-            border-color: #243044 !important;
-            box-shadow: none !important;
-        }
-        body.dark-mode tbody tr {
-            background-color: #111827 !important;
-        }
-        body.dark-mode tbody tr:hover {
-            background-color: #1a2438 !important;
         }
         body.dark-mode .text-slate-900 {
             color: #f8fafc !important;
@@ -140,19 +121,10 @@
         body.dark-mode .text-slate-700 {
             color: #cbd5e1 !important;
         }
-        body.dark-mode .text-slate-600 {
-            color: #94a3b8 !important;
-        }
+        body.dark-mode .text-slate-600,
         body.dark-mode .text-slate-500,
         body.dark-mode .text-slate-400 {
             color: #94a3b8 !important;
-        }
-        body.dark-mode thead.bg-slate-50 {
-            background-color: #0f172a !important;
-            color: #cbd5e1 !important;
-        }
-        body.dark-mode .hover\:bg-indigo-50\/80:hover {
-            background-color: rgba(49, 46, 129, 0.3) !important;
         }
         body.dark-mode #searchPrestasiInput,
         body.dark-mode #sortPrestasiSelect {
@@ -177,7 +149,6 @@
     <nav class="bg-slate-950 text-white shadow-xl sticky top-0 z-50 border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 py-3 md:py-4">
             <div class="flex items-center justify-between gap-2">
-                <!-- Logo & Brand Title Emas Menyala -->
                 <div class="flex items-center space-x-2.5 cursor-pointer shrink-0" onclick="switchTab('home')">
                     <div class="w-8 h-8 md:w-9 md:h-9 rounded-xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-amber-500/20">
                         <i class="fa-solid fa-trophy text-sm md:text-base"></i>
@@ -185,7 +156,6 @@
                     <span class="text-lg md:text-xl brand-gold">PRESTIZEN</span>
                 </div>
 
-                <!-- Desktop Menu & Tombol Mode Gelap/Terang -->
                 <div class="hidden md:flex items-center space-x-1.5 font-semibold text-xs tracking-wide">
                     <button id="btn-home" onclick="switchTab('home')" class="nav-btn px-4 py-2 rounded-full cursor-pointer flex items-center space-x-1.5 nav-active">
                         <i class="fa-solid fa-house text-xs opacity-70"></i>
@@ -209,14 +179,12 @@
                     </button>
                 </div>
 
-                <!-- Tombol Mode Gelap/Terang Mobile -->
                 <button id="themeToggleMobile" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" class="md:hidden px-3 py-1.5 rounded-full cursor-pointer flex items-center space-x-1.5 border border-slate-800 bg-slate-900 text-xs font-semibold shrink-0">
                     <i id="themeIconMobile" class="fa-solid fa-moon text-amber-300 text-xs"></i>
                     <span id="themeLabelMobile">Gelap</span>
                 </button>
             </div>
 
-            <!-- Mobile Menu: horizontal swipe navigation -->
             <div class="md:hidden mt-2.5 border-t border-slate-700/70 pt-2.5">
                 <div class="relative">
                     <div id="mobileNavScroller" class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pb-1 pr-8 scroll-smooth">
@@ -253,7 +221,6 @@
                 </div>
             </div>
 
-            <!-- Sorotan Prestasi Terbaru -->
             <div>
                 <div class="mb-5 flex items-center justify-between">
                     <div class="flex items-center space-x-2">
@@ -284,7 +251,6 @@
                     <p class="text-slate-500 text-xs md:text-sm pl-3.5">Daftar pencapaian siswa & ekstrakurikuler SMKN 10 Jakarta (Ketuk kartu untuk melihat detail)</p>
                 </div>
 
-                <!-- Bar Pencarian & Urutan Tanggal -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                     <div class="relative flex-1 sm:w-64 md:w-72">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -344,42 +310,36 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 max-w-5xl mx-auto">
-                <!-- Kepala Bidang -->
                 <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
                     <img src="img/azri.jpeg" alt="Azri" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-indigo-200 shadow-sm">
                     <span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Kepala Bidang</span>
                     <h3 class="font-bold text-xs md:text-base text-slate-900">Muhammad Azri Alghifary</h3>
                 </div>
 
-                <!-- Sekretaris -->
                 <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
                     <img src="img/via.jpeg" alt="Via" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-emerald-200 shadow-sm">
                     <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Sekretaris</span>
                     <h3 class="font-bold text-xs md:text-base text-slate-900">Via Meisyah Varametta</h3>
                 </div>
 
-                <!-- Anggota 1 -->
                 <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
                     <img src="img/nasywa.jpeg" alt="Nasywa" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-amber-200 shadow-sm">
                     <span class="inline-block bg-amber-100 text-amber-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 1</span>
                     <h3 class="font-bold text-xs md:text-base text-slate-900">Nasywa Calista Putri</h3>
                 </div>
 
-                <!-- Anggota 2 -->
                 <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
                     <img src="img/cherish.jpeg" alt="Cherish" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-blue-200 shadow-sm">
                     <span class="inline-block bg-blue-100 text-blue-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 2</span>
                     <h3 class="font-bold text-xs md:text-base text-slate-900">Cherish Austin Panjaitan</h3>
                 </div>
 
-                <!-- Anggota 3 -->
                 <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
                     <img src="img/akhdan.jpeg" alt="Akhdan" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-purple-200 shadow-sm">
                     <span class="inline-block bg-purple-100 text-purple-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 3</span>
                     <h3 class="font-bold text-xs md:text-base text-slate-900">Akhdan Rafhamsaynard Gunawan</h3>
                 </div>
 
-                <!-- Anggota 4 -->
                 <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-slate-200 text-center hover:shadow-md transition">
                     <img src="img/zahra.jpeg" alt="Zahra" class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-xl object-cover object-center mb-3 border-2 border-rose-200 shadow-sm">
                     <span class="inline-block bg-rose-100 text-rose-800 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full mb-1">Anggota 4</span>
@@ -393,7 +353,6 @@
     <!-- MODAL POP-UP DETAIL LEADERBOARD -->
     <div id="studentModal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-100 transform transition-all">
-            <!-- Header Modal -->
             <div class="bg-gradient-to-r from-indigo-900 to-slate-900 p-5 text-white text-center relative">
                 <button onclick="closeModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
                     <i class="fa-solid fa-xmark text-sm"></i>
@@ -405,7 +364,6 @@
                 <h3 id="modalNama" class="text-lg font-extrabold tracking-tight"></h3>
                 <p id="modalKelas" class="text-xs text-indigo-200 mt-0.5"></p>
             </div>
-            <!-- Body Modal -->
             <div class="p-5 space-y-3.5">
                 <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/60 flex items-center justify-between">
                     <div>
@@ -423,10 +381,9 @@
         </div>
     </div>
 
-    <!-- MODAL POP-UP DETAIL PRESTASI (RINGKAS & FOTO 1:1 DI TENGAH) -->
+    <!-- MODAL POP-UP DETAIL PRESTASI -->
     <div id="prestasiModal" onclick="if(event.target === this) closePrestasiModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-100 transform transition-all">
-            <!-- Header & Foto 1:1 -->
             <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 p-4 text-white relative">
                 <button onclick="closePrestasiModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer z-10">
                     <i class="fa-solid fa-xmark text-xs"></i>
@@ -442,7 +399,6 @@
                 </div>
             </div>
 
-            <!-- Konten Detail Prestasi -->
             <div class="p-4 sm:p-5 space-y-3">
                 <div>
                     <p id="pModalBidang" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5"></p>
@@ -469,14 +425,13 @@
         </div>
     </div>
 
-    <!-- Script Integrasi API -->
     <script>
-        const API_ENDPOINT = "[https://soft-unit-05ef.zahrasefitri0.workers.dev](https://soft-unit-05ef.zahrasefitri0.workers.dev)";
+        const API_ENDPOINT = "https://soft-unit-05ef.zahrasefitri0.workers.dev";
         const SHEET_PRESTASI = "Prestasi";
         const SHEET_LEADERBOARD = "Leaderboard";
-        const FALLBACK_RECT_IMG = "[https://via.placeholder.com/400x250?text=Dokumentasi](https://via.placeholder.com/400x250?text=Dokumentasi)";
-        const FALLBACK_SQUARE_IMG = "[https://via.placeholder.com/400x400?text=Dokumentasi](https://via.placeholder.com/400x400?text=Dokumentasi)";
-        const FALLBACK_AVATAR_IMG = "[https://via.placeholder.com/120?text=Foto](https://via.placeholder.com/120?text=Foto)";
+        const FALLBACK_RECT_IMG = "https://placehold.co/400x250/e2e8f0/475569?text=Dokumentasi";
+        const FALLBACK_SQUARE_IMG = "https://placehold.co/400x400/e2e8f0/475569?text=Dokumentasi";
+        const FALLBACK_AVATAR_IMG = "https://placehold.co/120x120/e2e8f0/475569?text=Foto";
 
         let globalPrestasiData = [];
         let globalLeaderboardData = [];
@@ -504,6 +459,7 @@
 
         function applyTheme(isDark) {
             document.body.classList.toggle("dark-mode", isDark);
+            document.documentElement.classList.toggle("dark", isDark);
 
             const iconDesktop = document.getElementById("themeIconDesktop");
             const labelDesktop = document.getElementById("themeLabelDesktop");
@@ -673,14 +629,15 @@
                 const homeCards = document.getElementById("home-cards");
                 const archiveCards = document.getElementById("archive-cards");
                 const leaderboardList = document.getElementById("leaderboard-list");
+                const msg = escapeHtml(err?.message || "Kesalahan jaringan/API");
                 if (homeCards) {
-                    homeCards.innerHTML = `<div class="col-span-full p-6 text-center text-slate-400 bg-white rounded-2xl border border-slate-200 text-sm">Gagal memuat data prestasi terbaru.</div>`;
+                    homeCards.innerHTML = `<div class="col-span-full p-6 text-center text-slate-400 bg-white rounded-2xl border border-slate-200 text-sm">Gagal memuat data prestasi terbaru (${msg}).</div>`;
                 }
                 if (archiveCards) {
-                    archiveCards.innerHTML = `<div class="col-span-full p-6 text-center text-slate-400 bg-white rounded-2xl border border-slate-200 text-sm">Gagal memuat data prestasi.</div>`;
+                    archiveCards.innerHTML = `<div class="col-span-full p-6 text-center text-slate-400 bg-white rounded-2xl border border-slate-200 text-sm">Gagal memuat data prestasi (${msg}).</div>`;
                 }
                 if (leaderboardList) {
-                    leaderboardList.innerHTML = `<div class="p-6 text-center text-slate-400 bg-white rounded-2xl border border-slate-200 text-sm">Gagal memuat data leaderboard.</div>`;
+                    leaderboardList.innerHTML = `<div class="p-6 text-center text-slate-400 bg-white rounded-2xl border border-slate-200 text-sm">Gagal memuat data leaderboard (${msg}).</div>`;
                 }
             }
         }
@@ -849,7 +806,6 @@
 
             globalLeaderboardData = sortedTopEight;
 
-            // Susunan Podium: Kiri = Peringkat 2 (index 1), Tengah = Peringkat 1 (index 0), Kanan = Peringkat 3 (index 2)
             const podiumOrder = [
                 {
                     index: 1,
